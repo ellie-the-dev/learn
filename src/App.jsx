@@ -3,11 +3,13 @@ import './App.css'
 
 function App() {
 
-  const items = ["Ewedu", "Fish", "Coconut", "Cocoyam", "Pasta", "Amala"]
+  const fruits = ["Apple", "Banana", "Cucumber", "Guava", "Papaya"]
   return (
     <>
-      <h2>Search</h2>
-      <Search items={items}/>
+      <div className="search-box">
+        <h2>Search Items</h2>
+        <Search fruits = {fruits}/>
+      </div>
     </>
   )
 }

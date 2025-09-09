@@ -1,25 +1,23 @@
-import {useState} from 'react'
-const Search = ({items}) => {
+import { useEffect, useState } from "react";
+
+
+const Search = ({fruits}) => {
     const [query, setQuery] = useState("")
-    const handleInput = (e) =>{
+    const handleInp = (e) =>{
         setQuery(e.target.value)
     }
 
-    const filteredItems = items.filter((item)=>item.toLowerCase().includes(query.toLowerCase()))
+    const filteredItems = fruits.filter(fruit => fruit.toLowerCase().includes(query.toLowerCase()))
     return ( 
-        <div className="search">
-            <input type="text" value={query} onChange={handleInput}/>
-            <button>Search</button>
+        <div className="search-bar">
+            <input type="text" placeholder="Search" value={query} onChange={handleInp}/>
             {query}
-            <ul>
-                {
-                filteredItems.map((item, index) => (
-                    <li key={index}>{item}</li>
-                ))
-            }
-            </ul>
+            <button>Search</button>
+            {filteredItems.map((fruits) => (
+                <li>{fruits}</li>
+            ))}
         </div>
      );
-}  
+}
  
 export default Search;
